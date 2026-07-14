@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+/* ESTILOS GLOBALES DE LA APLICACIÓN */
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #f8f9fa;
+  /* Un patrón sutil de fondo que le da un toque elegante */
+  background-image: url('https://www.transparenttextures.com/patterns/food.png');
+}
+
+/* =========================================
+   ANIMACIONES Y TOQUES PREMIUM (MICRO-INTERACCIONES)
+   ========================================= */
+
+/* Hacemos que las tarjetas floten suavemente cuando el mouse pasa por encima */
+.card {
+  border-radius: 15px; /* Bordes más redondeados y modernos */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Estilizamos los botones para que parezcan pastillas modernas */
+.btn {
+  border-radius: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.6rem 2rem;
+  transition: all 0.3s ease;
+}
+
+/* Al pasar el mouse, el botón crece un poquito */
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Sombra más llamativa para la barra de navegación */
+.navbar {
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4) !important;
+}
+
+/* Suavizar el borde de los inputs (cajas de texto) */
+.form-control {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+
+.form-control:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}

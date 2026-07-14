@@ -1,0 +1,37 @@
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        
+        <div class="card shadow-lg border-danger">
+            <div class="card-header bg-danger text-white text-center">
+                <h4>🍕ROCKETPIZZA</h4>
+                <p class="mb-0">🍕Inicia sesion(Clientes)</p>
+            </div>
+            
+            <div class="card-body p-4">
+                
+                <!-- Mensaje de error de Login -->
+                <div *ngIf="error" class="alert alert-warning text-center">
+                    Credenciales incorrectas. (Usa: cliente&#64;pizzeria.com / 1234)
+                </div>
+
+                <form (ngSubmit)="login()">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Correo Electrónico</label>
+                        <input type="email" class="form-control" name="email" [(ngModel)]="email" required placeholder="mamamia@gmail.com">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Contraseña</label>
+                        <input type="password" class="form-control" name="clave" [(ngModel)]="clave" required placeholder="12344321">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger btn-lg">Entrar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

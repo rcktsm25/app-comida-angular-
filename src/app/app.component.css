@@ -1,0 +1,29 @@
+body{
+    margin:0;
+}
+
+h1{
+    text-align:center;
+    color:#1976d2;
+    margin-top:40px;
+}
+
+p{
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:12px 25px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#125ca1;
+}
