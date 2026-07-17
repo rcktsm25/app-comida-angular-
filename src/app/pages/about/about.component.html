@@ -1,28 +1,53 @@
+<!-- <div>: Contenedor principal que envuelve toda la página 'Sobre Nosotros'. 'mt-5' aplica margen superior. -->
 <div class="container mt-5">
+    <!-- <div>: Caja principal oscura. 'p-5' le da mucho relleno interno, 'bg-dark' la pinta de negro, 'rounded-3' redondea las esquinas. -->
     <div class="p-5 text-center bg-dark rounded-3 text-white shadow-lg border border-danger">
+        <!-- <h1>: Título principal de la página. 'display-4' lo hace muy grande, 'fw-bold' lo hace negrita, 'text-danger' lo pinta rojo. -->
         <h1 class="display-4 fw-bold text-danger">🍕 Sobre Nosotros</h1>
+        
+        <!-- <p>: Párrafo de texto. 'lead' es una clase de Bootstrap para hacer el texto introductorio un poco más grande. -->
         <p class="lead mt-3">
+            <!-- <strong>: Etiqueta para resaltar fuertemente un texto (lo pone en negrita por defecto). -->
             Bienvenidos a <strong> 🍕ROCKETPIZZA</strong>,Somos el lugar donde podras disfrutas de las mejores pizzas al horno de Puente Alto  
             Fundada por Samuel y Camilo, nuestro objetivo principal es traerte las mejores pizzas artesanales directamente a tu puerta.
         </p>
+        
+        <!-- <hr>: Etiqueta que dibuja una línea horizontal separadora. 'border-danger' pinta la línea de rojo. -->
         <hr class="my-4 border-danger">
+        
+        <!-- <p>: Párrafo estándar de HTML. -->
         <p>Utilizamos ingredientes frescos y recetas secretas de familia. Haz tu pedido ahora y descubre por qué somos los favoritos.</p>
+        
+        <!-- <a>: Enlace (ancla) convertido en botón usando clases de Bootstrap ('btn btn-warning'). 
+             routerLink="/pedido": Directiva de Angular que te lleva a la página de pedidos sin recargar el navegador. -->
         <a class="btn btn-warning btn-lg mt-3" routerLink="/pedido" role="button">Hacer mi primer pedido</a>
     </div>
 
+    <!-- <div>: Fila de Bootstrap ('row') para alinear elementos horizontalmente. 'mt-5' da margen arriba. -->
     <div class="row mt-5 text-center">
+        <!-- <div>: Columna que ocupa el 50% ('col-md-6') para mostrar información de ubicación. -->
         <div class="col-md-6">
+            <!-- <div>: Tarjeta ('card') de Bootstrap sin borde ('border-0') y sombra suave ('shadow-sm'). -->
             <div class="card border-0 shadow-sm mb-3">
+                <!-- <div>: Cuerpo de la tarjeta ('card-body') que tiene relleno (padding) por defecto. -->
                 <div class="card-body">
+                    <!-- <h3>: Título de nivel 3 en color rojo ('text-danger'). -->
                     <h3 class="text-danger">📍 Ubicación</h3>
+                    <!-- <p>: Párrafo simple. -->
                     <p>Ysela creyo, Puente Alto</p>
                 </div>
             </div>
         </div>
+        
+        <!-- <div>: Segunda columna que ocupa el otro 50% para mostrar información de horarios. -->
         <div class="col-md-6">
+            <!-- <div>: Tarjeta de Bootstrap idéntica a la anterior. -->
             <div class="card border-0 shadow-sm">
+                <!-- <div>: Cuerpo de la tarjeta. -->
                 <div class="card-body">
+                    <!-- <h3>: Título rojo. -->
                     <h3 class="text-danger">🕒 Horario</h3>
+                    <!-- <p>: Párrafo con texto normal. -->
                     <p>Lunes a Domingo de 12:00 PM a 11:30 PM</p>
                 </div>
             </div>

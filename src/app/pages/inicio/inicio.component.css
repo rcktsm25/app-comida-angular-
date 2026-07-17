@@ -1,0 +1,10 @@
+/* Anula el estilo de caja transparente del componente principal (app.component) 
+   SOLO cuando estamos navegando en esta página (Inicio). 
+   Al cambiar de página, volverá a la normalidad automáticamente. */
+::ng-deep .main-container {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}

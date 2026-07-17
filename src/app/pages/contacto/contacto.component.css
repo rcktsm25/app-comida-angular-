@@ -1,23 +1,13 @@
-.contenedor{
-    width:500px;
-    margin:40px auto;
-    text-align:center;
-    border:1px solid #e2c506c7;
-    padding:30px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.15);
-}
-
-button{
-    margin-top:20px;
-    padding:10px 20px;
-    border:none;
-    border-radius:8px;
-    background:#28a745;
-    color:white;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#218838;
+.form-control, .form-select {                                                                
+    height: 48px;          /* Altura total de las casillas de texto y menús desplegables (edita este número si deseas cambiarlas) */                                      
+    font-size: 1rem;       /* Define el tamaño de la letra de lo que el usuario escribe adentro */                                          
+    padding: 10px 15px;    /* Espaciado interno (10px arriba/abajo, 15px lados) para que el texto respire y no toque el borde */ 
+    border-radius: 10px;   /* Curvatura de las esquinas de las casillas para un look más amigable y moderno */
+}                                                                                            
+                                                                                                 
+/* Estilos específicos para el botón amarillo de enviar */                                             
+.btn-warning {                                                                               
+    height: 45px;          /* Altura reducida y fija para el botón */                                            
+    font-size: 1rem;       /* Tamaño de la letra normal dentro del botón */                                          
+    border-radius: 8px;    /* Esquinas con un redondeo un poco más sutil que las casillas */ 
 }
