@@ -1,5 +1,12 @@
+<!-- <app-navbar>: Etiqueta personalizada de Angular. Llama al componente NavbarComponent para renderizar el menú superior de la pizzería de forma persistente en todas las pantallas. -->
 <app-navbar></app-navbar>
 
-<div class="container mt-4">
+<!-- <div>: Contenedor divisor que agrupa y posiciona el contenido principal.
+     class="container": Clase de Bootstrap que centra el contenido y restringe su anchura máxima.
+     class="main-container": Clase de nuestro CSS (app.component.css) que aplica el efecto de cristal (glassmorphism).
+     class="mt-5 mb-5": Clases de Bootstrap que aplican un margen superior (margin-top: 5) e inferior (margin-bottom: 5). -->
+<div class="container main-container mt-5 mb-5">
+    
+    <!-- <router-outlet>: Es una directiva vital de Angular. Funciona como un "hoyo" o contenedor dinámico donde Angular inyecta automáticamente el HTML de las diferentes páginas (Inicio, Pedidos, About) dependiendo de la URL en la que esté el usuario. -->
     <router-outlet></router-outlet>
 </div>

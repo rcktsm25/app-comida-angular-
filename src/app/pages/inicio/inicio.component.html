@@ -1,31 +1,54 @@
+<!-- <div>: Contenedor tipo 'row' (fila) de Bootstrap para organizar columnas. 'justify-content-center' centra el contenido horizontalmente, 'mt-5' aplica margen superior. -->
 <div class="row justify-content-center mt-5">
+    <!-- <div>: Columna de Bootstrap. 'col-md-6' ocupa el 50% en tablets, 'col-lg-4' ocupa el 33% en pantallas grandes. -->
     <div class="col-md-6 col-lg-4">
         
+        <!-- <div>: Contenedor tipo 'card' (tarjeta) de Bootstrap para agrupar visualmente el login. 'shadow-lg' da sombra 3D, 'border-danger' pone borde rojo. -->
         <div class="card shadow-lg border-danger">
+            <!-- <div>: Cabecera de la tarjeta. 'bg-danger' pone fondo rojo, 'text-white' letra blanca, 'text-center' centra el texto. -->
             <div class="card-header bg-danger text-white text-center">
+                <!-- <h4>: Etiqueta de encabezado de nivel 4 para mostrar el nombre de la pizzería en letra grande. -->
                 <h4>🍕ROCKETPIZZA</h4>
-                <p class="mb-0">🍕Inicia sesion(Clientes)</p>
+                <!-- <p>: Etiqueta de párrafo. 'mb-0' quita el margen inferior predeterminado para que no haya espacio extra. -->
+                <p class="mb-0">🍕Inicia sesion (Clientes)</p>
             </div>
             
+            <!-- <div>: Cuerpo principal de la tarjeta donde va el contenido. 'p-4' aplica padding (espacio interno) de nivel 4. -->
             <div class="card-body p-4">
                 
-                <!-- Mensaje de error de Login -->
+                <!-- <div>: Bloque para mostrar el mensaje de error condicional. 
+                     *ngIf="error": Directiva de Angular que solo crea este HTML en pantalla si la variable 'error' es true en el TypeScript.
+                     'alert alert-warning text-center': Clases de Bootstrap para darle estilo de recuadro amarillo de advertencia. -->
                 <div *ngIf="error" class="alert alert-warning text-center">
-                    Credenciales incorrectas. (Usa: cliente&#64;pizzeria.com / 1234)
+                    Credenciales incorrectas. (Usa: mamamia&#64;gmail.com / 12344321)
                 </div>
 
+                <!-- <form>: Contenedor de formulario. 
+                     (ngSubmit)="login()": Evento de Angular que intercepta el envío y llama a la función login() del TypeScript. -->
                 <form (ngSubmit)="login()">
+                    <!-- <div>: Contenedor para el primer input. 'mb-3' aplica margen inferior para separarlo del siguiente elemento. -->
                     <div class="mb-3">
+                        <!-- <label>: Etiqueta que describe para qué es el input de abajo. 'form-label' es estilo Bootstrap, 'fw-bold' pone la letra en negrita. -->
                         <label class="form-label fw-bold">Correo Electrónico</label>
-                        <input type="email" class="form-control" name="email" [(ngModel)]="email" required placeholder="mamamia@gmail.com">
+                        <!-- <input>: Caja de texto para ingresar datos. type="email" fuerza el teclado de correo en celulares. 
+                             'form-control' le da estilo Bootstrap. 
+                             [(ngModel)]="email": Enlace bidireccional de Angular, guarda en tiempo real lo que se escribe hacia la variable 'email' del TS. -->
+                        <input type="email" class="form-control" name="email" [(ngModel)]="email" required maxlength="50" placeholder="mamamia@gmail.com">
                     </div>
                     
+                    <!-- <div>: Contenedor para el segundo input. 'mb-4' aplica un margen inferior un poco más grande. -->
                     <div class="mb-4">
+                        <!-- <label>: Descripción para la contraseña en texto negrita. -->
                         <label class="form-label fw-bold">Contraseña</label>
-                        <input type="password" class="form-control" name="clave" [(ngModel)]="clave" required placeholder="12344321">
+                        <!-- <input>: Caja para contraseña. type="password" oculta las letras con asteriscos/puntos. 
+                             [(ngModel)]="clave": Guarda el texto digitado en la variable 'clave' del TypeScript. -->
+                        <input type="password" class="form-control" name="clave" [(ngModel)]="clave" required maxlength="50" placeholder="12344321">
                     </div>
                     
+                    <!-- <div>: Contenedor con clase 'd-grid' (Grid de CSS de Bootstrap) para que el botón interior ocupe el 100% del ancho. -->
                     <div class="d-grid">
+                        <!-- <button>: Botón de envío. type="submit" dispara el evento ngSubmit del formulario.
+                             'btn btn-danger btn-lg': Estilo Bootstrap (botón, rojo, tamaño grande). -->
                         <button type="submit" class="btn btn-danger btn-lg">Entrar</button>
                     </div>
                 </form>
