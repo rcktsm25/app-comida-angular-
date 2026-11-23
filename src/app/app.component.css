@@ -1,36 +1,19 @@
-/* Estilos para el contenedor principal de la aplicación */
+:host { display: block; }
+.main-container { padding: 0 1.5rem 2rem; }
+@media (max-width: 767px) { .main-container { margin-top: 1.5rem !important; padding: 0 .9rem 1.5rem; } }
 
-.main-container {
-    /* Efecto Glassmorphism (Vidrio esmerilado) para que contraste con el fondo global de pizzas */
-    background: rgba(212, 210, 210, 0.85); /* background: Color de fondo gris muy claro con 85% de opacidad (translúcido) */
-    backdrop-filter: blur(1px); /* backdrop-filter: Desenfoca (1 píxel) la imagen de fondo que quede directamente detrás de este div */
-    -webkit-backdrop-filter: blur(1px); /* Versión para asegurar compatibilidad con navegadores Safari (Apple) */
-    
-    /* Bordes y diseño estructural */
-    border-radius: 20px; /* border-radius: Redondea las cuatro esquinas de la caja a 20 píxeles */
-    padding: 2.5rem; /* padding: Espacio interno de 2.5rem (aprox 40px) para que el contenido no pegue con los bordes de la caja */
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); /* box-shadow: Sombra proyectada debajo de la caja para dar efecto flotante (3D) */
-    border: 1px solid rgba(255, 255, 255, 0.7); /* border: Línea blanca semitransparente de 1px en el borde para dar brillo de "cristal" */
-    
-    /* Animación de entrada elegante (Fade In & Slide Up) al recargar la página */
-    animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; /* animation: Aplica la animación 'fadeInUp', dura 0.7s, curva de aceleración suave, 'forwards' para que se quede en el estado final */
-    opacity: 0; /* opacity: Inicia 100% invisible antes de arrancar la animación */
-    transform: translateY(30px); /* transform: Inicia 30 píxeles más abajo de su posición original */
-}
+.main-container { padding-bottom: 7rem; }
 
-/* @keyframes: Define la línea de tiempo de la animación personalizada de entrada */
-@keyframes fadeInUp {
-    to { /* 'to' (hasta): Define cómo debe quedar el elemento al final de la animación */
-        opacity: 1; /* Termina siendo 100% visible */
-        transform: translateY(0); /* Termina en su posición vertical (Y) natural (0) */
-    }
-}
-
-/* @media: Media query para ajustar el diseño cuando la pantalla es de celular o tablet pequeña (ancho máximo 768px) */
-@media (max-width: 768px) {
-    .main-container {
-        padding: 1.5rem 1rem; /* Reduce el espacio interno (padding) para aprovechar la pantalla pequeña */
-        border-radius: 15px; /* Las curvas de los bordes se hacen menos pronunciadas */
-        margin-top: 2rem !important; /* Fuerza un margen superior de 2rem usando !important para sobreescribir el 'mt-5' de Bootstrap */
-    }
-}
+.site-footer { margin-top: 3rem; padding: 3rem 0 7rem; border-top: 3px solid var(--color-tomate); background: #211b18; color: var(--color-texto-secundario); }
+.footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3,minmax(0,1fr)); gap: 2rem; }
+.footer-brand a { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.site-footer h2 { font-size: .9rem; margin-bottom: 1rem; color: var(--color-texto-claro); }
+.site-footer p { font-size: .8rem; line-height: 1.7; margin: .8rem 0; }
+.site-footer a { color: var(--color-texto-claro); text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--color-acento); }
+.footer-grid nav a { display: block; min-height: 44px; font-size: .8rem; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 1.5rem; border-top: 1px solid #ffffff24; padding-top: 1.5rem; margin-top: 2rem; font-size: .75rem; }
+.footer-bottom details { max-width: 330px; }
+.footer-bottom summary { cursor: pointer; min-height: 44px; }
+@media (max-width: 991px) { .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 575px) { .footer-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } .footer-bottom { flex-direction: column; } .site-footer { padding-inline: .75rem; } }

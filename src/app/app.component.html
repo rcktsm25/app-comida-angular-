@@ -5,8 +5,10 @@
      class="container": Clase de Bootstrap que centra el contenido y restringe su anchura máxima.
      class="main-container": Clase de nuestro CSS (app.component.css) que aplica el efecto de cristal (glassmorphism).
      class="mt-5 mb-5": Clases de Bootstrap que aplican un margen superior (margin-top: 5) e inferior (margin-bottom: 5). -->
-<div class="container main-container mt-5 mb-5">
+<main class="container main-container mt-5 mb-5" id="contenido">
     
     <!-- <router-outlet>: Es una directiva vital de Angular. Funciona como un "hoyo" o contenedor dinámico donde Angular inyecta automáticamente el HTML de las diferentes páginas (Inicio, Pedidos, About) dependiendo de la URL en la que esté el usuario. -->
     <router-outlet></router-outlet>
-</div>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a routerLink="/inicio"><img src="pizza.svg" width="40" height="40" alt=""><span>RocketPizza</span></a><p>Una pizza, tu estilo.<br>Arma tu pedido a tu gusto.</p></div><nav aria-label="Navegación del pie de página"><h2>Explora</h2><a routerLink="/pedido">Menú y pedidos</a><a routerLink="/about">Sobre nosotros</a><a routerLink="/inicio">Iniciar sesión</a></nav><div><h2>Encuéntranos</h2><p>Puente Alto, Santiago de Chile</p><p>Lunes a domingo<br>12:00 PM – 11:30 PM</p></div><div><h2>Hecho por RocketDev</h2><p>Diseño y desarrollo de RocketPizza.</p><a href="#contenido">Volver arriba ↑</a></div></div><div class="container footer-bottom"><small>© {{ currentYear }} RocketDev. Todos los derechos reservados.</small><details><summary>Datos en este navegador</summary><p>Los pedidos, las valoraciones y las sugerencias se guardan en este dispositivo. Puedes borrar tus pedidos desde el historial.</p></details></div></footer>
+<app-chef-help></app-chef-help>

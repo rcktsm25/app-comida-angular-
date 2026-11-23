@@ -1,10 +1,11 @@
+import { PresentationMotionDirective } from '../presentation-motion.directive';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink], // RouterLink permite que los botones del menú naveguen sin recargar toda la página (SPA)
+  imports: [RouterLink, PresentationMotionDirective], // RouterLink permite que los botones del menú naveguen sin recargar toda la página (SPA)
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })

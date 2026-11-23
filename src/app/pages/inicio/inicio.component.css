@@ -1,10 +1,18 @@
-/* Anula el estilo de caja transparente del componente principal (app.component) 
-   SOLO cuando estamos navegando en esta página (Inicio). 
-   Al cambiar de página, volverá a la normalidad automáticamente. */
-::ng-deep .main-container {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    box-shadow: none !important;
-}
+.login-layout { padding-block: .25rem; }
+.login-layout > div { width: min(100%,400px); }
+.login-card { position: relative; border: 8px solid #67422f; border-radius: 180px 180px 24px 24px; background: #231b17; color: var(--color-texto-claro); box-shadow: inset 0 0 0 2px #dfa15740, 0 20px 50px #00000040; }
+.login-card::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; box-shadow: inset 0 -12px 24px #ff7f2a26, 0 0 18px #ff7f2a33; animation: oven-warmth 6s ease-in-out infinite alternate; }
+.card-header { position: relative; border: 0; border-radius: 170px 170px 0 0; padding: 1.75rem 1.25rem .75rem; background: transparent; color: var(--color-texto-claro); }
+.login-mark { margin-bottom: .75rem; transform: rotate(-7deg); }
+.eyebrow { color: var(--color-acento); font-size: .58rem; letter-spacing: .13em; margin-bottom: .65rem; }
+h1 { font-size: 1.65rem; font-weight: 600; margin-bottom: .65rem; }
+.card-header p { font-size: .8rem; color: var(--color-texto-secundario); margin: 0; }
+.card-body { padding: 1rem 1.35rem 1.5rem !important; }
+.form-label { font-size: .8rem; }
+.form-control { min-height: 46px; padding-block: .6rem; font-size: .95rem; }
+.mb-3 { margin-bottom: .85rem !important; }
+.mb-4 { margin-bottom: 1.15rem !important; }
+.btn { display: flex; justify-content: space-between; align-items: center; font-size: .95rem; min-height: 46px; padding-block: .7rem; }
+.alert { font-size: .8rem; }
+@keyframes oven-warmth { from { opacity: .35; } to { opacity: .85; } }
+@media (max-width: 575px) { .login-card { border-width: 6px; } .card-body { padding-inline: 1.1rem !important; } }

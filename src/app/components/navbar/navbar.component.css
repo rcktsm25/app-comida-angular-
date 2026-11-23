@@ -1,175 +1,30 @@
-/* Diseño Premium para el Navbar */
-.custom-navbar {
-    background: linear-gradient(135deg, #a00529, #df3517); /* Degradado vibrante moderno */
-    padding: 1rem 0;
-    transition: all 0.3s ease-in-out;
-    border-bottom: 3px solid rgba(255, 255, 255, 0.2);
-}
+:host { display: block; position: relative; z-index: 1020; padding-bottom: 42px; }
+.custom-navbar { border-radius: 0; border-width: 0 0 1px; border-color: #ffffff40; padding: 1rem 0; background: var(--gradiente-salsa); }
+.custom-navbar > .container { position: relative; z-index: 1; flex-wrap: nowrap; gap: .5rem; }
+.navbar-brand { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: clamp(.95rem, 2vw, 1.35rem); letter-spacing: -.03em; }
+.navbar-brand img { flex-shrink: 0; }
+.navbar-nav { gap: .4rem; }
+.nav-link { min-height: 50px; padding: .7rem 1rem !important; border-radius: 12px; transition: background-color .2s, transform .2s; }
+.nav-link:hover, .nav-link:focus-visible { background: #ffffff26; }
+.order-link.text-white { color: var(--color-oscuro) !important; background: var(--color-acento); }
+.order-link:hover { background: var(--color-naranja); }
+.nav-link:focus-visible, .custom-toggler:focus-visible, .navbar-brand:focus-visible { outline-color: var(--color-texto-claro); }
+.custom-toggler { position: relative; display: grid; place-items: center; width: 144px; height: 72px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: #503419; font-size: 1rem; font-weight: 800; flex-shrink: 0; }
+.cheese-art { position: absolute; inset: -5px 0 auto; width: 100%; height: 80px; pointer-events: none; transition: transform .25s var(--ease-out); filter: drop-shadow(0 4px 3px #691b1526); }
+.menu-label { position: relative; margin: 5px 12px 0 0; line-height: 1; text-shadow: 0 1px #fff1be; }
+.custom-toggler:hover .cheese-art, .custom-toggler.open .cheese-art { transform: translateY(-2px) rotate(-2deg); }
+.custom-toggler:active .cheese-art { transform: translateY(2px) scale(.97); }
+.collapse.side-menu { display: block; position: absolute; top: calc(100% + 1.6rem); right: .75rem; width: min(320px, calc(100% - 1.5rem)); max-height: calc(100dvh - 120px); overflow-y: auto; padding: .75rem; background: var(--gradiente-salsa); border: 1px solid #ffffff40; border-radius: 18px; box-shadow: 0 16px 36px #00000040; opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.98); transform-origin: top right; transition: opacity .22s, transform .22s, visibility .22s; }
+.collapse.side-menu.show { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 575px) { .navbar-brand img { width: 28px; height: 28px; } .custom-toggler { width: 118px; height: 64px; font-size: .9rem; } .cheese-art { height: 72px; } }
 
-/* Efecto en el logo/título */
-.navbar-brand {
-    font-size: 1.8rem;
-    letter-spacing: 1px;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
-}
 
-.navbar-brand:hover {
-    transform: scale(1.05); /* Pequeño salto al pasar el mouse */
-}
 
-/* Diseño de los enlaces (versión de escritorio) */
-.nav-link {
-    font-size: 1.1rem; /* Define el tamaño del texto del enlace */
-    margin: 0 5px; /* Aplica un pequeño espacio a los lados para separar los enlaces entre sí */
-    position: relative; /* Permite usar efectos o elementos posicionados respecto a este enlace */
-    transition: all 0.3s ease; /* Hace que las animaciones (como el cambio de color al pasar el mouse) duren 0.3 segundos de forma suave */
-    padding: 8px 16px !important; /* Espaciado interno (8px arriba/abajo, 16px izquierda/derecha) para agrandar el área táctil */
-    border-radius: 8px; /* Redondea las esquinas del fondo del enlace */
-    opacity: 0.9; /* Hace que el texto sea un poquito transparente en su estado normal */
-}
-
-/* Estado :hover (cuando el usuario pasa el mouse por encima del enlace) */
-.nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.15); /* Pinta un fondo blanco semitransparente como efecto de iluminación */
-    transform: translateY(-2px); /* Mueve el enlace 2 píxeles hacia arriba (efecto de salto) */
-    color: #ffffff !important; /* Fuerza el texto a volverse blanco puro */
-    opacity: 1; /* Quita la transparencia, haciéndolo totalmente sólido */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Crea una sombra suave debajo del enlace para dar efecto de profundidad 3D */
-}
-
-/* Estilo para el botón hamburguesa */
-.navbar-toggler {
-    border: none;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 10px 12px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.navbar-toggler:hover {
-    background-color: rgba(255, 255, 255, 0.25);
-}
-
-.navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    outline: none;
-}
-
-/* Menú lateral animado (Side Menu) para celulares */
-@media (max-width: 991px) {
-    /* Mantenemos el navbar siempre arriba */
-    .custom-navbar {
-        position: relative;
-        z-index: 1050;
-    }
-    
-    /* Convertimos el menú en un panel lateral */
-    .collapse.navbar-collapse.side-menu {
-        position: fixed;
-        top: 0;
-        right: -320px; /* Oculto a la derecha */
-        width: 300px; /* Más ancho para que no se corte el texto */
-        height: 100vh;
-        
-        /* Efecto Glassmorphism premium para el menú */
-        background: rgba(220, 20, 60, 0.65); /* Rojo translúcido */
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
-        padding-top: 100px; /* Más espacio arriba para que el botón no tape */
-        transition: right 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-        display: flex !important;
-        flex-direction: column;
-        z-index: 1040;
-    }
-    
-    /* Al abrirse, entra desde la derecha */
-    .collapse.navbar-collapse.side-menu.show {
-        right: 0;
-    }
-
-    .navbar-nav {
-        margin-top: 0;
-        background: transparent;
-        padding: 0 15px;
-        width: 100%;
-    }
-    
-    /* Diseño de los enlaces (versión celular) */
-    .nav-link {
-        font-size: 1.4rem; /* Hace el texto más grande para que sea fácil de leer en pantallas pequeñas */
-        margin-bottom: 15px; /* Separa los enlaces entre sí hacia abajo */
-        text-align: left; /* Alinea el texto a la izquierda en vez de estar centrado */
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Crea una línea fina debajo de cada enlace a modo de separador */
-        border-radius: 12px; /* Redondea los bordes del fondo */
-        padding: 15px 25px !important; /* Mucho espacio interno para que sea muy fácil de tocar con el dedo (Touch target) */
-        transition: all 0.3s ease; /* Transición suave para cualquier animación (como el hover) */
-    }
-    
-    /* Estado :hover en celular (cuando tocan el enlace) */
-    .nav-link:hover {
-        background: rgba(255, 255, 255, 0.2); /* Fondo iluminado al tocar */
-        transform: translateX(10px); /* Desliza el texto 10 píxeles hacia la derecha como un bonito efecto interactivo */
-    }
-}
-
-/* -------------------------------------
-   Botón de Menú con Pizza Animada
-   ------------------------------------- */
-.custom-toggler {
-    display: none; /* Oculto por defecto en escritorio */
-    border: none;
-    background: rgba(255, 255, 255, 0.2) !important;
-    border-radius: 50px;
-    padding: 8px 16px;
-    z-index: 1060; /* Para que quede por encima del menú lateral */
-    color: white;
-    font-weight: 800;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    cursor: pointer;
-}
-
-.custom-toggler:hover {
-    background: rgba(255, 255, 255, 0.3) !important;
-    transform: scale(1.05);
-}
-
-.custom-toggler .pizza-emoji {
-    font-size: 1.4rem;
-    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
-
-.custom-toggler .menu-label {
-    font-size: 0.95rem;
-    text-transform: uppercase;
-}
-
-/* Animación: la pizza gira y salta cuando se abre el menú */
-.custom-toggler.open .pizza-emoji {
-    transform: rotate(360deg) scale(1.2);
-}
-
-/* Aseguramos que el botón esté a la derecha en móviles */
-@media (max-width: 991px) {
-    .custom-navbar {
-        position: relative; /* Importante para el position absolute del botón */
-    }
-    
-    .custom-toggler {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        position: absolute;
-        right: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-    
-    .custom-toggler:hover {
-        transform: translateY(-50%) scale(1.05); /* Mantener centrado al escalar */
-    }
-}
+.sauce-edge { position: absolute; z-index: 0; top: calc(100% - 2px); left: 0; width: 100%; height: clamp(60px, 5.5vw, 80px); pointer-events: none; overflow: hidden; }
+.sauce-flow { transform-box: fill-box; transform-origin: center top; animation: sauce-viscosity var(--flow-time) ease-in-out var(--flow-delay) infinite alternate; }
+.sauce-bead { opacity: 0; animation: sauce-release var(--bead-time) linear var(--bead-delay) infinite; }
+.motion-paused * { animation-play-state: paused !important; }
+@keyframes sauce-viscosity { from { transform: scaleX(var(--sauce-width,1)) scaleY(.92); } to { transform: scaleX(var(--sauce-width,1)) scaleY(1.03) skewX(var(--sway)); } }
+@keyframes sauce-release { 0%, 79%, 100% { opacity: 0; transform: translateY(0); } 82% { opacity: .7; transform: translateY(3px); } 94% { opacity: 0; transform: translateY(25px); } }
+@media (max-width: 991px) { .wide-only { display: none; } }
+@media (max-width: 575px) { .sauce-edge { --sauce-width: 1.5; } .medium-only { display: none; } }

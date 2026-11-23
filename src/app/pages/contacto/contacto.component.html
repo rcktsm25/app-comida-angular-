@@ -1,126 +1,142 @@
-<div class="container mt-5">
-    <!-- Título principal de la página -->
-    <h2 class="">Realizar Pedido de Comida</h2>
+<div class="order-page">
+<header class="order-heading glass" rpMotion="reveal">
+      <div><span class="eyebrow">ROCKETPIZZA / PEDIDOS</span><h1>Arma tu pedido<span>.</span></h1><p>Tu favorita al horno. Los extras que te gustan.</p>
+        <ol class="order-steps" aria-label="Pasos de tu pedido"><li><span>01</span> Tus datos</li><li><span>02</span> Tu pizza</li><li><span>03</span> Extras</li></ol>
+      </div>
+      <img src="pizza.svg" width="76" height="76" alt="" class="order-seal">
+    </header>
 
-    <!-- Formulario controlado por Angular. 
-         #formContacto="ngForm" crea una variable local que agrupa todos los datos ingresados.
-         (ngSubmit)="enviar(formContacto)" dispara la función 'enviar()' del TypeScript cuando el usuario presiona el botón. -->
-    <form #formContacto="ngForm" (ngSubmit)="enviar(formContacto)">
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Nombre del Cliente</label>
-                <input type="text" class="form-control" name="nombre" [(ngModel)]="nombre" required minlength="3" #nombreRef="ngModel" [class.is-invalid]="nombreRef.invalid && nombreRef.touched">
-                <div *ngIf="nombreRef.invalid && nombreRef.touched" class="text-danger">
+    <div class="order-workspace row g-4">
+<div class="col-12 col-lg-8 order-main">
+    <section class="pizza-menu glass" aria-labelledby="pizza-menu-title" rpMotion="reveal">
+      <header class="menu-heading"><span class="eyebrow">ELIGE TU FAVORITA</span><div class="mozzarella-title"><h2 #menuTitle tabindex="-1" id="pizza-menu-title">Menú</h2>
+      <svg rpMotion="ambient" preserveAspectRatio="none" viewBox="0 0 280 65" aria-hidden="true" focusable="false"><defs><linearGradient id="menuMozzarella" x2="0" y2="1"><stop stop-color="#fff8dd"/><stop offset=".65" stop-color="#f7d891"/><stop offset="1" stop-color="#da9e48"/></linearGradient></defs><path class="mozzarella-flow" fill="url(#menuMozzarella)" d="M4 4 Q70 10 140 3 T276 5 L276 20 Q268 17 262 27 C257 40 249 35 247 27 Q244 20 233 22 C225 23 229 54 219 55 C209 56 215 26 203 25 Q191 21 182 26 C175 30 178 63 170 62 C160 61 167 28 156 25 Q145 20 135 25 C122 31 124 45 115 44 C105 43 113 27 99 24 Q88 22 82 27 C72 36 80 50 69 51 C57 51 66 27 52 25 Q40 22 34 28 C26 35 24 28 20 24 Q12 19 4 21Z"/><path d="M25 14Q70 18 105 14M145 12Q192 10 232 14" fill="none" stroke="#fffdf2" stroke-width="3" opacity=".6" stroke-linecap="round"/></svg></div><p>Precios por unidad · CLP</p></header>
+      <div class="menu-filters" role="group" aria-label="Filtrar pizzas por categoría"><button type="button" *ngFor="let opcion of categorias" [class.active]="categoria === opcion" [attr.aria-pressed]="categoria === opcion" (click)="categoria = opcion">{{ opcion === 'Clásica' ? 'Clásicas' : opcion === 'Especial' ? 'Especiales' : opcion }}</button></div>
+      <p class="menu-selection" role="status">{{ producto ? (editandoId ? 'Editando: ' : 'Personalizando: ') + producto : 'Toca una pizza para comenzar tu pedido.' }}</p>
+      <div class="row g-3"><div class="col-12 col-sm-6" *ngFor="let pizza of pizzasVisibles"><article class="menu-tile" [class.selected]="producto === pizza.nombre">
+        <button type="button" class="pizza-choice" [class.selected]="producto === pizza.nombre" [attr.aria-pressed]="producto === pizza.nombre" (click)="seleccionarPizza(pizza.nombre)">
+          <span class="pizza-choice-top"><span>{{ pizza.categoria }}</span><span class="choice-check" aria-hidden="true">{{ producto === pizza.nombre ? '✓' : '+' }}</span></span>
+          <strong>{{ pizza.nombre }}</strong><span class="pizza-choice-price">{{ clp(precios[pizza.nombre]) }}<small>/ unidad</small></span><span class="choice-action">{{ producto === pizza.nombre ? 'Seleccionada' : 'Elegir pizza' }} <span aria-hidden="true">{{ producto === pizza.nombre ? '✓' : '→' }}</span></span>
+        </button>
+        <fieldset class="pizza-rating"><legend>{{ valoraciones[pizza.nombre] ? 'Tu puntuación: ' + valoraciones[pizza.nombre] + '/5' : '¿La probaste? Valórala' }}</legend><div class="rating-stars"><label *ngFor="let estrella of estrellas" [class.filled]="estrella <= (valoraciones[pizza.nombre] || 0)"><input class="visually-hidden" type="radio" [name]="'rating-' + pizza.nombre" [checked]="valoraciones[pizza.nombre] === estrella" (change)="valorarPizza(pizza.nombre, estrella)" [attr.aria-label]="estrella + ' de 5 estrellas para ' + pizza.nombre"><span aria-hidden="true">★</span></label></div><small>Valoración personal en este navegador.</small></fieldset>
+        </article>
+      </div></div>
+      <p class="local-feedback" role="status">{{ mensajeValoracion }}</p>
+    </section>
+<form id="pedido-form" class="order-form glass" rpMotion="reveal" #formContacto="ngForm" (ngSubmit)="enviar(formContacto)">
+        <fieldset class="order-section"><legend class="section-heading"><span class="step-number">01</span><span>Tus datos<small>Para identificar tu pedido</small></span></legend><div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="pedido-nombre">Nombre del Cliente</label>
+                <div class="control-shell"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87"/></svg><input type="text" placeholder="Tu nombre" class="form-control" id="pedido-nombre" aria-describedby="pedido-nombre-ayuda" name="nombre" [(ngModel)]="nombre" required minlength="3" #nombreRef="ngModel" [class.is-invalid]="nombreRef.invalid && nombreRef.touched"></div>
+                <div class="field-feedback" id="pedido-nombre-ayuda" aria-live="polite"><div *ngIf="nombreRef.invalid && nombreRef.touched" class="text-danger">
                     <small *ngIf="nombreRef.errors?.['required']">El nombre es obligatorio</small>
                     <small *ngIf="nombreRef.errors?.['minlength']">Mínimo 3 caracteres</small>
-                </div>
+                </div></div>
             </div>
 
-            <div class="col-md-6 mb-3">
-                <label>Email de Contacto</label>
-                <input type="email" class="form-control" name="email" [(ngModel)]="email" required email #emailRef="ngModel" [class.is-invalid]="emailRef.invalid && emailRef.touched">
-                <div *ngIf="emailRef.invalid && emailRef.touched" class="text-danger">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="pedido-email">Email de Contacto</label>
+                <div class="control-shell"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><input type="email" placeholder="nombre@correo.cl" class="form-control" id="pedido-email" aria-describedby="pedido-email-ayuda" name="email" [(ngModel)]="email" required email #emailRef="ngModel" [class.is-invalid]="emailRef.invalid && emailRef.touched"></div>
+                <div class="field-feedback" id="pedido-email-ayuda" aria-live="polite"><div *ngIf="emailRef.invalid && emailRef.touched" class="text-danger">
                     <small *ngIf="emailRef.errors?.['required']">El email es obligatorio</small>
                     <small *ngIf="emailRef.errors?.['email']">Debe ser un email válido</small>
-                </div>
+                </div></div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Producto a pedir</label>
-                <!-- Cambiamos input por un select desplegable -->
-                <select class="form-select" name="producto" [(ngModel)]="producto" required #productoRef="ngModel" [class.is-invalid]="productoRef.invalid && productoRef.touched">
-                    <option value="" disabled selected>Selecciona una pizza...</option>
-                    <option value="Pizza 4 Quesos">Pizza 4 Quesos</option>
-                    <option value="Pizza Hawaiana">Pizza Hawaiana</option>
-                    <option value="Pizza Margarita">Pizza Margarita</option>
-                    <option value="Pizza Pepperoni">Pizza Pepperoni</option>
-                    <option value="Pizza Pollo barbecue">Pizza Pollo barbecue</option>
-                    <option value="Pizza Vegetariana">Pizza Vegetariana</option>
-                </select>
-                <div *ngIf="productoRef.invalid && productoRef.touched" class="text-danger">
-                    <small *ngIf="productoRef.errors?.['required']">Debes seleccionar una pizza</small>
-                </div>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Cantidad</label>
-                <input type="number" class="form-control" name="cantidad" [(ngModel)]="cantidad" required min="1" #cantidadRef="ngModel" [class.is-invalid]="cantidadRef.invalid && cantidadRef.touched">
-                <div *ngIf="cantidadRef.invalid && cantidadRef.touched" class="text-danger">
+        </fieldset>
+        <fieldset class="order-section draft-editor"><legend #editorTitle tabindex="-1" class="section-heading"><span class="step-number">02</span><span>{{ editandoId ? 'Editar selección' : 'Personaliza tu selección' }}<small>Agrega cada selección al carrito antes de confirmar.</small></span></legend><div class="row g-3">
+            <div class="col-12 col-md-8"><div class="draft-product"><span class="eyebrow">{{ producto ? 'TU PIZZA' : 'EMPIEZA POR EL MENÚ' }}</span><h3>{{ producto || 'Elige tu favorita' }}</h3><p *ngIf="producto">{{ clp(precios[producto]) }} por pizza</p><button type="button" class="text-action" (click)="verMenu()">{{ producto ? 'Cambiar pizza' : 'Ver pizzas' }} <span aria-hidden="true">↑</span></button></div></div>
+            <div class="col-12 col-md-4">
+                <label class="form-label" for="pedido-cantidad">Cantidad</label>
+                <div class="quantity-stepper"><button type="button" class="quantity-down" aria-label="Quitar una pizza" [disabled]="!cantidad || cantidad <= 1" (click)="ajustarCantidad(-1); cantidadRef.control.markAsDirty(); cantidadRef.control.markAsTouched()">−</button><input type="number" class="form-control" id="pedido-cantidad" aria-describedby="pedido-cantidad-ayuda" name="cantidad" [(ngModel)]="cantidad" [ngModelOptions]="{standalone: true}" [disabled]="!producto" required min="1" #cantidadRef="ngModel" [class.is-invalid]="cantidadRef.invalid && cantidadRef.touched"><button type="button" class="quantity-up" aria-label="Agregar una pizza" (click)="ajustarCantidad(1); cantidadRef.control.markAsDirty(); cantidadRef.control.markAsTouched()">+</button></div>
+                <div class="field-feedback" id="pedido-cantidad-ayuda" aria-live="polite"><div *ngIf="cantidadRef.invalid && cantidadRef.touched" class="text-danger">
                     <small *ngIf="cantidadRef.errors?.['required']">La cantidad es obligatoria</small>
                     <small *ngIf="cantidadRef.errors?.['min']">Debe ser al menos 1</small>
-                </div>
+                </div></div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Acompañamiento (Sides)</label>
-                <select class="form-select" name="acompanamiento" [(ngModel)]="acompanamiento">
-                    <option value="">Ninguno</option>
-                    <option value="Chicken Wings">Chicken Wings</option>
-                    <option value="Palitos de Ajo">Palitos de Ajo</option>
-                    <option value="Papas Fritas">Papas Fritas</option>
-                    <option value="Papas Supremas">Papas Supremas</option>
-                    <option value="Tenders">Tenders</option>
-                </select>
+        </fieldset>
+        <fieldset class="order-section extras-section" [disabled]="!producto"><legend class="section-heading"><span class="step-number">03</span><span>Hazlo a tu gusto<small>Elige un acompañamiento y una bebida, o continúa sin extras.</small></span></legend>
+          <fieldset class="extras-group" aria-describedby="acompanamiento-nota">
+            <legend><span class="extras-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10l2 11h10l2-11ZM7 10V3h3v7M11 10V2h3v8M15 10V4h3v6"/></svg></span><span>Acompañamientos</span><span class="extras-badge" [class.has-selection]="acompanamiento">{{ acompanamiento ? '1 seleccionado' : 'Opcional' }}</span></legend>
+            <p id="acompanamiento-nota" class="extras-help">{{ acompanamiento ? 'Puedes cambiar tu elección en cualquier momento.' : 'Una unidad por selección. El precio se suma al total.' }}</p>
+            <div class="extras-grid">
+              <label class="extra-choice" [class.selected]="acompanamiento === extra" *ngFor="let extra of acompanamientos; let i = index" [attr.for]="'pedido-acompanamiento-' + i">
+                <input type="radio" class="visually-hidden" [id]="'pedido-acompanamiento-' + i" name="acompanamiento" [value]="extra" [(ngModel)]="acompanamiento" [ngModelOptions]="{standalone: true}">
+                <span class="extra-choice-top"><span>{{ extra ? '1 unidad' : 'Sin extra' }}</span><span class="extra-check" aria-hidden="true">{{ acompanamiento === extra ? '✓' : '+' }}</span></span>
+                <strong>{{ extra || 'Sin acompañamiento' }}</strong>
+                <span class="extra-price">{{ extra ? '+ ' + clp(precios[extra]) : 'Sin cargo' }}</span>
+                <span class="extra-action">{{ acompanamiento === extra ? 'Seleccionado' : 'Elegir' }}</span>
+              </label>
             </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Bebida</label>
-                <select class="form-select" name="bebida" [(ngModel)]="bebida">
-                    <option value="">Ninguna</option>
-                    <option value="Agua Mineral">Agua Mineral</option>
-                    <option value="Coca-Cola Normal">Coca-Cola Normal</option>
-                    <option value="Coca-Cola Zero">Coca-Cola Zero</option>
-                    <option value="Fanta">Fanta</option>
-                    <option value="Sprite">Sprite</option>
-                </select>
+          </fieldset>
+          <fieldset class="extras-group" aria-describedby="bebida-nota">
+            <legend><span class="extras-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7l2 14h8l2-14ZM12 7V3l5-2M5 7h14"/></svg></span><span>Bebidas</span><span class="extras-badge" [class.has-selection]="bebida">{{ bebida ? '1 seleccionado' : 'Opcional' }}</span></legend>
+            <p id="bebida-nota" class="extras-help">{{ bebida ? 'Puedes cambiar tu elección en cualquier momento.' : 'Una unidad por selección. El precio se suma al total.' }}</p>
+            <div class="extras-grid">
+              <label class="extra-choice" [class.selected]="bebida === extra" *ngFor="let extra of bebidas; let i = index" [attr.for]="'pedido-bebida-' + i">
+                <input type="radio" class="visually-hidden" [id]="'pedido-bebida-' + i" name="bebida" [value]="extra" [(ngModel)]="bebida" [ngModelOptions]="{standalone: true}">
+                <span class="extra-choice-top"><span>{{ extra ? '1 unidad' : 'Sin extra' }}</span><span class="extra-check" aria-hidden="true">{{ bebida === extra ? '✓' : '+' }}</span></span>
+                <strong>{{ extra || 'Sin bebida' }}</strong>
+                <span class="extra-price">{{ extra ? '+ ' + clp(precios[extra]) : 'Sin cargo' }}</span>
+                <span class="extra-action">{{ bebida === extra ? 'Seleccionado' : 'Elegir' }}</span>
+              </label>
             </div>
-        </div>
-
-        <div class="text-center">
-            <button class="btn btn-warning mt-2 fw-bold px-5" type="submit" [disabled]="formContacto.invalid">
-                Realiza tu Pedido
-            </button>
-        </div>
+          </fieldset>
+          <div class="extras-summary" role="status"><span>{{ (acompanamiento ? 1 : 0) + (bebida ? 1 : 0) }} extras seleccionados</span><strong>+ {{ clp((precios[acompanamiento] || 0) + (precios[bebida] || 0)) }}</strong></div>
+        </fieldset>
+        <div class="draft-actions"><div><span class="eyebrow">ESTA SELECCIÓN</span><strong>{{ clp(totalBorrador) }}</strong></div><button type="button" class="btn btn-danger add-to-cart" [disabled]="!borradorValido" (click)="agregarAlPedido()">{{ editandoId ? 'Guardar cambios' : 'Agregar al pedido' }} <span aria-hidden="true">+</span></button><button *ngIf="producto" type="button" class="text-action cancel-draft" (click)="cancelarEdicion()">{{ editandoId ? 'Cancelar edición' : 'Descartar selección' }}</button></div>
+        <p class="cart-feedback" role="status">{{ mensajeCarrito }}</p>
+        <button type="button" class="btn btn-light add-more" (click)="verMenu()">Agregar más productos <span aria-hidden="true">↑</span></button>
     </form>
 
-    <!-- <hr>: Dibuja una línea horizontal en la pantalla para separar el formulario del historial. -->
-    <hr>
-    
-    <!-- <div>: Contenedor que agrupa la lista de pedidos.
-         *ngIf="pedidos.length > 0": Directiva de Angular que oculta todo este bloque si la lista de pedidos está vacía. -->
-    <div *ngIf="pedidos.length > 0" class="mt-4">
-        <!-- <h4>: Título de nivel 4 para la sección del historial. -->
-        <h4>Historial de Pedidos</h4>
-        
-        <!-- <div>: Tarjeta que representa un solo pedido.
-             *ngFor="let pedido of pedidos": Bucle de Angular (como un 'for'). Repite este <div> completo por cada pedido que haya en la lista 'pedidos'. -->
-        <div *ngFor="let pedido of pedidos" class="card bg-dark text-warning h-100 shadow-sm border-danger border-2 mb-3">
-            <!-- <div>: Cuerpo interno de la tarjeta. -->
-            <div class="card-body">
-                <!-- <h5>: Título de la tarjeta, muestra el nombre del producto usando {{ pedido.producto }}. -->
-                <h5 class="card-title text-white">🍕 {{ pedido.producto }} 
-                    <!-- <span>: Etiqueta en línea que simula una 'pastilla' (badge) roja a la derecha (float-end) para mostrar la cantidad multiplicada (x). -->
-                    <span class="badge bg-danger rounded-pill float-end">x{{ pedido.cantidad }}</span>
-                </h5>
-                <!-- <hr>: Línea separadora interna gris oscura (border-secondary). -->
-                <hr class="border-secondary">
-                
-                <!-- <p>: Párrafo de texto. <strong> pone la palabra "Cliente:" en negrita. {{ pedido.nombre }} imprime el valor de la variable. -->
-                <p class="mb-1"><strong>Cliente:</strong> {{ pedido.nombre }}</p>
-                <!-- <p>: Párrafo para el correo. -->
-                <p class="mb-2"><strong>Email:</strong> {{ pedido.email }}</p>
-                
-                <!-- <div>: Pequeño recuadro interior semitransparente (bg-opacity-25) para destacar extras. -->
-                <div class="bg-secondary bg-opacity-25 p-2 rounded">
-                    <!-- <p>: Párrafo. Usa {{ pedido.bebida || 'Ninguna' }} que significa "Si no hay bebida, escribe 'Ninguna'". -->
-                    <p class="mb-1"><strong>🥤 Bebida:</strong> {{ pedido.bebida || 'Ninguna' }}</p>
-                    <p class="mb-0"><strong>🍟 Extra:</strong> {{ pedido.acompanamiento || 'Ninguno' }}</p>
+</div>
+<aside class="col-12 col-lg-4 order-sidebar" aria-label="Selección actual y música">
+  <div class="sidebar-stack">
+    <section class="selection-summary glass-dark" rpMotion="reveal" aria-labelledby="selection-title">
+      <div class="summary-heading"><span class="eyebrow">A TU GUSTO</span><span class="summary-dot" aria-hidden="true"></span></div>
+      <h2 #cartTitle tabindex="-1" id="selection-title">Tu pedido</h2>
+      <p class="cart-empty" *ngIf="!carrito.length">Tu carrito está esperando su primera pizza. Elige una del menú y pulsa «Agregar al pedido».</p>
+      <ol class="cart-items" tabindex="0" aria-label="Productos agregados al pedido" *ngIf="carrito.length"><li *ngFor="let item of carrito" class="cart-item" [class.editing]="editandoId === item.id"><div class="cart-item-heading"><h3>{{ item.cantidad }} × {{ item.producto }}</h3><span *ngIf="editandoId === item.id" class="cart-editing-label">Editando</span></div><div class="cart-item-line" *ngFor="let linea of item.lineas"><span>{{ linea.cantidad }} × {{ linea.producto }}</span><strong>{{ clp(linea.subtotal) }}</strong></div><div class="cart-item-total"><span>Subtotal</span><strong>{{ clp(item.total) }}</strong></div><div class="cart-item-actions"><button type="button" class="edit-cart-item" (click)="editarProducto(item)" [attr.aria-label]="'Editar ' + item.producto" [disabled]="!!producto && editandoId !== item.id">Editar</button><button type="button" class="remove-cart-item" (click)="quitarProducto(item.id)" [attr.aria-label]="'Quitar ' + item.producto">Quitar</button></div></li></ol>
+      <div class="live-receipt" aria-live="polite" aria-atomic="true"><span class="cart-count">{{ carrito.length }} selecciones · {{ cantidadPizzas }} pizzas</span><div class="receipt-total"><span>Total del pedido</span><strong>{{ clp(totalActual) }}</strong></div></div>
+      <p class="summary-note">{{ producto ? 'Agrega o descarta la selección en edición antes de confirmar.' : 'Cada selección incluye su cantidad de pizzas y una unidad de cada extra elegido.' }}</p>
+      <button type="button" class="text-action cart-add-more" (click)="verMenu()">Agregar más productos ↑</button>
+      <button type="submit" form="pedido-form" class="btn btn-danger confirm-order" [disabled]="formContacto.invalid || !carrito.length || !!producto">Confirmar pedido <span aria-hidden="true">→</span></button>
+      <p class="summary-note" *ngIf="formContacto.invalid">Completa tu nombre y un email válido en «Tus datos».</p>
+    </section>
+    <app-order-music></app-order-music>
+  </div>
+</aside>
+</div>
+
+<hr>
+<p #historialEstado class="history-status" tabindex="-1" role="status" [hidden]="!mensajeHistorial">{{ mensajeHistorial }}</p>
+<div *ngIf="pedidos.length > 0" class="order-history">
+<header class="history-heading glass" rpMotion="reveal"><div><span class="eyebrow">EL SABOR QUEDA REGISTRADO</span><h2>Tus pedidos <span class="history-count">{{ pedidos.length }}</span></h2></div><button type="button" #historyClear class="btn history-clear" (click)="confirmarBorrado = !confirmarBorrado" [attr.aria-expanded]="confirmarBorrado" aria-controls="history-confirmation">Borrar historial</button></header>
+<div *ngIf="confirmarBorrado" id="history-confirmation" class="history-confirmation glass"><div><h3>¿Borrar {{ pedidos.length }} pedidos registrados?</h3><p>Se eliminarán de este navegador. Esta acción no se puede deshacer.</p></div><div class="history-confirm-actions"><button type="button" class="btn btn-light" (click)="confirmarBorrado = false; historyClear.focus()">Cancelar</button><button type="button" class="btn btn-danger" (click)="borrarHistorial()">Sí, borrar historial</button></div></div>
+<div *ngFor="let pedido of pedidos" class="card glass order-card" rpMotion="reveal">
+<div class="card-body"><span class="receipt-label">ROCKETPIZZA · RECIBO DE PEDIDO</span><div class="receipt-stamp" *ngIf="pedido.recibo"><span>Ref. {{ pedido.recibo.id.slice(0, 8).toUpperCase() }}</span><time [attr.datetime]="pedido.recibo.fecha">{{ fechaPedido(pedido.recibo.fecha) }} · Santiago</time></div>
+<h3 class="card-title"><span class="order-product"><span aria-hidden="true">🍕</span> {{ pedido.items ? 'Pedido de ' + pedido.items.length + ' selecciones' : pedido.producto }}</span>
+<span *ngIf="!pedido.items" class="badge quantity-badge rounded-pill">x{{ pedido.cantidad }}</span>
+                </h3>
+<hr class="border-secondary">
+<div class="order-meta"><p class="mb-1"><strong>Cliente:</strong> {{ pedido.nombre }}</p>
+<p class="mb-2"><strong>Email:</strong> {{ pedido.email }}</p></div>
+<div class="order-extras" *ngIf="!pedido.items">
+<p class="mb-1"><strong>🥤 Bebida:</strong> <span>{{ pedido.bebida || 'Ninguna' }}</span></p>
+                    <p class="mb-0"><strong>🍟 Extra:</strong> <span>{{ pedido.acompanamiento || 'Ninguno' }}</span></p>
                 </div>
+                <div class="saved-receipt" *ngIf="pedido.recibo; else reciboAnterior">
+                  <div class="receipt-line" *ngFor="let linea of pedido.recibo.lineas"><span>{{ linea.cantidad }} × {{ linea.producto }}<small>{{ clp(linea.precioUnitario) }} c/u</small></span><strong>{{ clp(linea.subtotal) }}</strong></div>
+                  <div class="receipt-total"><span>Total</span><strong>{{ clp(pedido.recibo.total) }}</strong></div>
+                  <p class="receipt-footnote">Comprobante de pedido · No es una boleta tributaria.</p>
+                </div>
+                <ng-template #reciboAnterior><p class="receipt-footnote">Pedido anterior: no se registraron precios, fecha ni hora.</p></ng-template>
             </div>
         </div>
     </div>
+<section id="sugerencias" class="suggestions-section glass" aria-labelledby="suggestions-title" rpMotion="reveal"><header><span class="eyebrow">UN POCO DE INSPIRACIÓN</span><h2 id="suggestions-title">Sugerencias del chef</h2><p>Tres ideas para tu próximo pedido.</p></header><div class="recommendation-grid"><article *ngFor="let recomendacion of recomendaciones"><span class="eyebrow">PARA PROBAR</span><h3>{{ recomendacion.nombre }}</h3><p>{{ recomendacion.motivo }}</p><strong>{{ clp(precios[recomendacion.nombre]) }}</strong><button type="button" class="btn btn-light" (click)="seleccionarPizza(recomendacion.nombre)">Elegir pizza →</button></article></div>
+<div class="suggestion-box"><div><h3>Tu idea también cuenta</h3><p>¿Qué mejorarías o agregarías a RocketPizza?</p><p class="local-note">Tus ideas se guardan en este navegador. No se publican ni se envían al local.</p></div><form #formSugerencia="ngForm" (ngSubmit)="guardarSugerencia(formSugerencia)"><label for="sugerencia-tema">Tema</label><select id="sugerencia-tema" class="form-select" name="tema" [(ngModel)]="temaSugerencia"><option>Carta</option><option>Experiencia de pedidos</option><option>Diseño del sitio</option></select><label for="sugerencia-texto">Tu sugerencia</label><textarea id="sugerencia-texto" class="form-control" name="sugerencia" [(ngModel)]="sugerencia" required minlength="10" maxlength="500" rows="4" #ideaRef="ngModel" aria-describedby="idea-help" placeholder="Cuéntanos tu idea..."></textarea><div id="idea-help" class="idea-help"><span>{{ sugerencia.length }}/500</span><span *ngIf="ideaRef.touched && (ideaRef.invalid || sugerencia.trim().length < 10)">Escribe al menos 10 caracteres.</span></div><button type="submit" class="btn btn-danger" [disabled]="formSugerencia.invalid || sugerencia.trim().length < 10">Guardar sugerencia</button><p role="status" class="local-feedback">{{ mensajeSugerencia }}</p></form></div><details class="saved-ideas" *ngIf="sugerencias.length"><summary>Mis ideas guardadas ({{ sugerencias.length }})</summary><ul><li *ngFor="let idea of sugerencias"><strong>{{ idea.tema }}</strong><p>{{ idea.texto }}</p></li></ul></details></section>
 </div>

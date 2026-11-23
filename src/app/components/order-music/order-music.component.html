@@ -1,0 +1,18 @@
+<section class="music-panel" aria-label="Reproductor de audio RocketPizza" [class.is-playing]="playing()">
+  <div class="music-heading"><span class="pizza-record" aria-hidden="true"><img src="pizza.svg" width="48" height="48" alt=""></span><div class="music-title"><span class="eyebrow">RADIO ROCKETPIZZA</span><h2 [title]="trackName()">{{ trackName() }}</h2></div><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  <p class="music-status" role="status">{{ status() }}</p>
+  <audio #audio preload="none" (playing)="onPlaying()" (pause)="onPause()" (waiting)="onWaiting()" (ended)="onEnded()" (error)="onError()"></audio>
+  <div class="music-controls">
+    <button type="button" class="btn btn-danger play-button" (click)="togglePlayback()" [disabled]="!hasTrack() || busy()" [attr.aria-label]="paused() ? 'Reproducir música' : 'Pausar música'" [attr.aria-pressed]="!paused()">
+      <span aria-hidden="true">{{ busy() ? '…' : paused() ? '▶' : 'Ⅱ' }}</span>
+    </button>
+    <button type="button" class="mute-button" (click)="toggleMute()" [disabled]="!hasTrack()" [attr.aria-label]="muted() || volume() === 0 ? 'Activar sonido' : 'Silenciar'" [attr.aria-pressed]="muted() || volume() === 0">
+      <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/>@if (muted() || volume() === 0) { <path d="m17 9 5 6m0-6-5 6"/> } @else { <path d="M17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/> }</svg>
+    </button>
+    <label class="visually-hidden" for="order-music-volume">Volumen de la música</label>
+    <input id="order-music-volume" class="form-range" type="range" min="0" max="1" step="0.05" [value]="volume()" (input)="setVolume($event)" [disabled]="!hasTrack()">
+  </div>
+  <input #fileInput type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" hidden (change)="loadTrack($event)">
+  <button type="button" class="choose-audio" (click)="fileInput.click()">{{ hasTrack() ? 'Cambiar audio' : 'Elegir audio local' }}</button>
+  <a class="playlist-link" [href]="playlistLink" target="_blank" rel="noopener noreferrer">Tu playlist en YouTube <span aria-hidden="true">↗</span></a>
+</section>

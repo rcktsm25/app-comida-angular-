@@ -24,7 +24,7 @@ export class InicioComponent {
   // Función que se ejecuta al presionar el botón "Entrar" en el formulario
   login() {
     // Validamos los datos del usuario ficticio según lo que nos exige la pauta de evaluación
-    if (this.email === 'mamamia@gmail.com' && this.clave === '12344321') {
+    if (this.email === 'mamamia@gmail.com' && this.clave === '1234432') {
       this.error = false;
       // Si el login es correcto, usamos el Router para redirigir automáticamente a la ruta '/pedido'
       this.router.navigate(['/pedido']);

@@ -1,0 +1,16 @@
+<div class="chef-dock">
+  @if (open()) {
+    <section id="chef-help-panel" class="chef-panel" role="region" aria-labelledby="chef-title">
+      <header><div><span class="eyebrow">EL CHEF TE GUÍA</span><h2 id="chef-title">¿Una mano con tu pedido?</h2></div><button #chefClose type="button" class="chef-close" aria-label="Cerrar ayuda del chef" (click)="close()">×</button></header>
+      <p>Elige tu pizza, ajusta la cantidad y acompáñala a tu gusto.</p>
+      <ol><li><span>01</span> La cantidad se aplica a las pizzas.</li><li><span>02</span> Agrega varias selecciones y edítalas desde el carrito.</li><li><span>03</span> Confirma el carrito completo para guardar tu recibo con fecha y hora.</li></ol>
+      <a class="btn btn-danger" routerLink="/pedido" (click)="close(false)">Preparar mi pedido <span aria-hidden="true">→</span></a>
+      <a class="chef-about" routerLink="/about" (click)="close(false)">Conoce RocketPizza</a>
+    </section>
+  }
+  <button #chefButton class="chef-button" type="button" aria-controls="chef-help-panel" [attr.aria-expanded]="open()" [attr.aria-label]="open() ? 'Cerrar ayuda del chef' : 'Abrir ayuda del chef pizzero'" (click)="toggle()">
+    <span class="chef-avatar"><img src="chef-pizzero.png" width="80" height="80" alt="" decoding="async"></span>
+    <span class="chef-question" aria-hidden="true">{{ open() ? '×' : '?' }}</span>
+    <span class="chef-caption">Tu chef</span>
+  </button>
+</div>

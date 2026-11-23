@@ -1,27 +1,38 @@
-# AppComidaAngular
+# RocketPizza 🍕
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Proyecto de pizzería desarrollado con Angular y Bootstrap, con una identidad visual inspirada en salsa de tomate, queso y hornos artesanales.
 
-## Development server
+## Avance — noviembre de 2026
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Interfaz responsive con navbar animada, botón de queso, ilustración de pizza, login inspirado en un horno y asistente visual de ayuda.
+- Carta de diez pizzas, acompañamientos y bebidas, incluyendo Pepsi, Pepsi Zero, 7Up, Bilz, Pap, Kem Piña y Canada Dry Ginger Ale. Precios sugeridos centralizados en CLP.
+- Carrito con varias selecciones: agregar, editar, quitar y confirmar. Recibo con productos, cantidades, subtotales, total, identificador, fecha y hora de Santiago.
+- Historial borrable, valoraciones personales, sugerencias y footer de RocketDev.
+- Reproductor de archivos de audio locales con controles de reproducción y volumen; la playlist de YouTube se abre como enlace externo.
 
-## Code scaffolding
+Los pedidos, valoraciones y sugerencias se guardan únicamente en el navegador mediante `localStorage`; no se envían al local. El carrito sin confirmar permanece en memoria. El fondo original conserva su configuración: actualmente su proveedor externo devuelve una imagen de acceso restringido.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Ejecutar
 
-## Build
+Usar Node.js 22.23.5 o una versión compatible con Angular 22.3.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm ci
+npm start
+```
 
-## Running unit tests
+Abrir `http://localhost:4200`. Para compilar: `npm run build`. Para ejecutar las pruebas de precios y carrito con Chrome instalado:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm test -- --watch=false --browsers=ChromeHeadless --include='src/app/pages/contacto/*-*.spec.ts'
+```
 
-## Running end-to-end tests
+## Ubicación del código
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- `src/app/pages/contacto/product-prices.ts`: catálogo, precios CLP y formato de recibos.
+- `src/app/pages/contacto/order-cart.ts`: selecciones, agrupación de líneas y totales.
+- `src/app/pages/contacto/contacto.component.*`: pedidos, edición e historial local.
+- `src/app/components/`: navbar, ayuda del chef, música y animaciones accesibles.
+- `src/styles.css`: paleta y estilos compartidos; conservar intacto el fondo original.
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Verificado: compilación, 11 pruebas de precios/carrito y recorrido del pedido en navegador entre 320 y 1440 px. Quedan advertencias de tamaño del bundle y algunos estilos. Próximas mejoras: simplificar el recorrido de compra, optimizar recursos y conectar la persistencia real si el proyecto evoluciona a producción.
